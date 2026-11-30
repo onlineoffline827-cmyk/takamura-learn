@@ -167,13 +167,9 @@ The invitation expires after 24 hours and can only be used once.
 
 <form id="inviteForm">
 <label for="studentName">STUDENT FULL NAME</label>
-<input
-type="text"
-id="studentName"
+<input type="text" id="studentName"
 placeholder="Enter student's full name"
-maxlength="100"
-required
->
+maxlength="100" required>
 
 <button type="submit" id="inviteBtn">
 CREATE WHATSAPP INVITE
@@ -254,14 +250,16 @@ let latestInviteLink = "";
 
 /* CHECK ADMIN */
 async function checkAdmin() {
-const {data:{user},error} = await supabaseClient.auth.getUser();
+const {data:{user},error} =
+await supabaseClient.auth.getUser();
 
 if(error || !user) {
 window.location.href = "login.html";
 return false;
 }
 
-const {data:profile,error:profileError} = await supabaseClient
+const {data:profile,error:profileError} =
+await supabaseClient
 .from("profiles")
 .select("role")
 .eq("id",user.id)
@@ -810,10 +808,12 @@ inviteMessage.style.color = "#ff7777";
 return;
 }
 
-const full_name = document.getElementById("studentName").value.trim();
+const full_name =
+document.getElementById("studentName").value.trim();
 
 if(!full_name) {
 inviteMessage.textContent = "Enter the student's full name.";
+inviteMessage.style.color = "#ff7777";
 return;
 }
 
@@ -824,21 +824,47 @@ inviteResult.hidden = true;
 latestInviteLink = "";
 
 try {
-/*
-The create-student-invite Edge Function checks
-the current admin's authenticated session.
-*/
+/* GET CURRENT ADMIN SESSION */
+const {data:sessionData,error:sessionError} =
+await supabaseClient.auth.getSession();
+
+if(sessionError) throw sessionError;
+
+const accessToken = sessionData.session?.access_token;
+
+if(!accessToken) {
+throw new Error("Admin session not found. Please log in again.");
+}
+
+/* VERIFY CURRENT USER */
+const {data:userData,error:userError} =
+await supabaseClient.auth.getUser(accessToken);
+
+if(userError || !userData.user) {
+throw new Error("Your admin session is invalid. Please log in again.");
+}
+
+if(userData.user.id !== currentAdmin.id) {
+throw new Error("Admin session changed. Please log in again.");
+}
+
+/* CALL CREATE INVITE FUNCTION */
 const {data,error} = await supabaseClient.functions.invoke(
 "create-student-invite",
 {
-body:{full_name}
+body:{full_name},
+headers:{
+Authorization:`Bearer ${accessToken}`
+}
 }
 );
 
 if(error) {
 if(error.context instanceof Response) {
 const responseBody = await error.context.clone().text();
-throw new Error("HTTP " + error.context.status + " — " + responseBody);
+throw new Error(
+"HTTP " + error.context.status + " — " + responseBody
+);
 }
 throw error;
 }
@@ -849,15 +875,16 @@ if(!data?.invite_token) {
 throw new Error("The server did not return an invitation token.");
 }
 
-/* Build the JOIN page URL */
+/* BUILD JOIN LINK */
 const joinPage = new URL("join.html",window.location.href);
 joinPage.searchParams.set("token",data.invite_token);
 
 latestInviteLink = joinPage.href;
 
-document.getElementById("inviteLink").textContent = latestInviteLink;
+document.getElementById("inviteLink").textContent =
+latestInviteLink;
 
-/* WhatsApp message */
+/* WHATSAPP MESSAGE */
 const message =
 "TAKAMURA LEARN - STUDENT INVITATION\n\n" +
 "Hello " + full_name + ",\n\n" +
@@ -871,14 +898,19 @@ document.getElementById("whatsappInviteBtn").href =
 
 inviteResult.hidden = false;
 
-inviteMessage.textContent = "SUCCESS! INVITATION LINK CREATED.";
+inviteMessage.textContent =
+"SUCCESS! INVITATION LINK CREATED.";
+
 inviteMessage.style.color = "#00d9ff";
 
 inviteForm.reset();
 
 } catch(error) {
 console.error("Invite creation error:",error);
-inviteMessage.textContent = error.message || "Could not create invitation.";
+
+inviteMessage.textContent =
+error.message || "Could not create invitation.";
+
 inviteMessage.style.color = "#ff7777";
 
 } finally {
@@ -895,9 +927,14 @@ if(!latestInviteLink) return;
 
 try {
 await navigator.clipboard.writeText(latestInviteLink);
-document.getElementById("copyInviteBtn").textContent = "COPIED!";
+
+document.getElementById("copyInviteBtn").textContent =
+"COPIED!";
+
 } catch(error) {
-inviteMessage.textContent = "Copy failed. Select and copy the link manually.";
+inviteMessage.textContent =
+"Copy failed. Select and copy the link manually.";
+
 inviteMessage.style.color = "#ff7777";
 }
 });
@@ -914,6 +951,7 @@ window.location.href = "login.html";
 /* START ADMIN DASHBOARD */
 async function startAdminDashboard() {
 const isAdmin = await checkAdmin();
+
 if(!isAdmin) return;
 
 await loadSubjects();
