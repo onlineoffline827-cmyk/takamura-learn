@@ -2,1560 +2,927 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADMIN DASHBOARD - TAKAMURA LEARN</title>
+<link rel="stylesheet" href="style.css">
 
-    <title>ADMIN DASHBOARD - TAKAMURA LEARN</title>
-
-    <link rel="stylesheet" href="style.css">
-
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
-
-        .admin-nav {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            padding: 15px;
-            background: #080f20;
-            border-bottom: 1px solid #00d9ff;
-        }
-
-        .admin-nav a,
-        .admin-nav button {
-            color: #00d9ff;
-            text-decoration: none;
-            padding: 10px 14px;
-            border: 1px solid #00d9ff;
-            border-radius: 7px;
-            background: transparent;
-            font-weight: bold;
-            font-size: 12px;
-            cursor: pointer;
-        }
-
-        .admin-nav a:hover,
-        .admin-nav button:hover {
-            background: #00d9ff;
-            color: #050914;
-        }
-
-        .admin-container {
-            max-width: 750px;
-            margin: 35px auto;
-            padding: 20px;
-        }
-
-        .admin-card {
-            background: #080f20;
-            border: 1px solid #00d9ff;
-            border-radius: 15px;
-            padding: 25px;
-            margin-top: 25px;
-        }
-
-        .admin-card h2 {
-            color: #00d9ff;
-            margin-bottom: 20px;
-        }
-
-        .admin-card label {
-            display: block;
-            text-align: left;
-            color: #00d9ff;
-            margin: 15px 0 8px;
-        }
-
-        .admin-card input,
-        .admin-card select,
-        .admin-card textarea {
-            width: 100%;
-            padding: 13px;
-            background: #050914;
-            color: white;
-            border: 1px solid #334155;
-            border-radius: 7px;
-            font-size: 15px;
-            box-sizing: border-box;
-        }
-
-        .admin-card input[type="file"] {
-            border: 1px dashed #00d9ff;
-            padding: 16px;
-        }
-
-        .admin-card textarea {
-            min-height: 130px;
-            resize: vertical;
-        }
-
-        .admin-card button,
-        #logoutBtn {
-            width: 100%;
-            padding: 14px;
-            margin-top: 20px;
-            background: #00d9ff;
-            color: #050914;
-            border: none;
-            border-radius: 7px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        .status-message {
-            margin-top: 15px;
-            line-height: 1.6;
-            overflow-wrap: anywhere;
-        }
-
-        .section-description {
-            color: #ccc;
-            line-height: 1.6;
-        }
-
-        .file-info {
-            color: #aaa;
-            font-size: 13px;
-            margin-top: 10px;
-            line-height: 1.6;
-        }
-
-        section {
-            scroll-margin-top: 20px;
-        }
-
-        .document-card {
-            border: 1px solid #334155;
-            border-radius: 10px;
-            padding: 15px;
-            margin-top: 18px;
-            overflow-wrap: anywhere;
-        }
-
-        .document-card h3 {
-            color: #00d9ff;
-            margin-bottom: 10px;
-        }
-
-        .document-status {
-            color: #00d9ff;
-            font-size: 13px;
-            font-weight: bold;
-        }
-
-        .document-card textarea {
-            min-height: 250px;
-            line-height: 1.7;
-            margin-top: 10px;
-        }
-
-        .document-card button {
-            margin-top: 15px;
-        }
-
-        #refreshUploadsBtn,
-        #refreshLessonsBtn {
-            margin-bottom: 10px;
-        }
-
-        /* PUBLISHED LESSON CARDS */
-
-        .published-lesson-card {
-            border: 1px solid #334155;
-            border-radius: 10px;
-            padding: 16px;
-            margin-top: 16px;
-            overflow-wrap: anywhere;
-        }
-
-        .published-lesson-card h3 {
-            color: #00d9ff;
-            margin: 0 0 12px;
-        }
-
-        .lesson-details {
-            color: #bbb;
-            font-size: 13px;
-            line-height: 1.8;
-        }
-
-        .delete-lesson-btn {
-            background: #dc2626 !important;
-            color: white !important;
-            border: none !important;
-            width: 100%;
-            padding: 12px;
-            border-radius: 7px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 15px;
-        }
-
-        .delete-lesson-btn:hover {
-            background: #991b1b !important;
-        }
-
-        .lesson-source {
-            display: inline-block;
-            padding: 5px 9px;
-            border-radius: 5px;
-            background: #173047;
-            color: #00d9ff;
-            font-size: 11px;
-            font-weight: bold;
-            margin-top: 8px;
-        }
-    </style>
+<style>
+html{scroll-behavior:smooth}
+.admin-nav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;padding:15px;background:#080f20;border-bottom:1px solid #00d9ff}
+.admin-nav a,.admin-nav button{color:#00d9ff;text-decoration:none;padding:10px 14px;border:1px solid #00d9ff;border-radius:7px;background:transparent;font-weight:bold;font-size:12px;cursor:pointer}
+.admin-nav a:hover,.admin-nav button:hover{background:#00d9ff;color:#050914}
+.admin-container{max-width:750px;margin:35px auto;padding:20px}
+.admin-card{background:#080f20;border:1px solid #00d9ff;border-radius:15px;padding:25px;margin-top:25px}
+.admin-card h2{color:#00d9ff;margin-bottom:20px}
+.admin-card label{display:block;text-align:left;color:#00d9ff;margin:15px 0 8px}
+.admin-card input,.admin-card select,.admin-card textarea{width:100%;padding:13px;background:#050914;color:white;border:1px solid #334155;border-radius:7px;font-size:15px;box-sizing:border-box}
+.admin-card input[type=file]{border:1px dashed #00d9ff;padding:16px}
+.admin-card textarea{min-height:130px;resize:vertical}
+.admin-card button,#logoutBtn{width:100%;padding:14px;margin-top:20px;background:#00d9ff;color:#050914;border:none;border-radius:7px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+.status-message{margin-top:15px;line-height:1.6;overflow-wrap:anywhere}
+.section-description{color:#ccc;line-height:1.6}
+.file-info{color:#aaa;font-size:13px;margin-top:10px;line-height:1.6}
+section{scroll-margin-top:20px}
+.document-card,.published-lesson-card{border:1px solid #334155;border-radius:10px;padding:16px;margin-top:16px;overflow-wrap:anywhere}
+.document-card h3,.published-lesson-card h3{color:#00d9ff;margin-bottom:10px}
+.document-status{color:#00d9ff;font-size:13px;font-weight:bold}
+.document-card textarea{min-height:250px;line-height:1.7;margin-top:10px}
+.document-card button{margin-top:15px}
+.lesson-details{color:#bbb;font-size:13px;line-height:1.8}
+.delete-lesson-btn{background:#dc2626!important;color:white!important;border:none!important;width:100%;padding:12px;border-radius:7px;font-weight:bold;cursor:pointer;margin-top:15px}
+.delete-lesson-btn:hover{background:#991b1b!important}
+.lesson-source{display:inline-block;padding:5px 9px;border-radius:5px;background:#173047;color:#00d9ff;font-size:11px;font-weight:bold;margin-top:8px}
+.invite-result{border:1px solid #00d9ff;border-radius:10px;padding:15px;margin-top:20px;overflow-wrap:anywhere}
+.invite-link{color:#00d9ff;word-break:break-all;line-height:1.7}
+.whatsapp-btn{display:block;text-align:center;text-decoration:none;background:#16a34a;color:white;padding:14px;border-radius:7px;font-weight:bold;margin-top:15px}
+.copy-btn{background:#334155!important;color:white!important}
+</style>
 </head>
 
 <body>
 
 <header>
-    <h1>TAKAMURA LEARN</h1>
-    <p>ADMINISTRATION PANEL</p>
+<h1>TAKAMURA LEARN</h1>
+<p>ADMINISTRATION PANEL</p>
 </header>
 
 <nav class="admin-nav">
-
-    <a href="#dashboard">DASHBOARD</a>
-    <a href="#publishLesson">PUBLISH LESSON</a>
-    <a href="#manageLessons">MANAGE LESSONS</a>
-    <a href="#uploadFile">UPLOAD PDF</a>
-    <a href="#ocrLibrary">DOCUMENT LIBRARY</a>
-    <a href="#inviteStudent">INVITE STUDENT</a>
-
-    <button type="button" id="logoutBtn">LOG OUT</button>
-
+<a href="#dashboard">DASHBOARD</a>
+<a href="#publishLesson">PUBLISH LESSON</a>
+<a href="#manageLessons">MANAGE LESSONS</a>
+<a href="#uploadFile">UPLOAD PDF</a>
+<a href="#ocrLibrary">DOCUMENT LIBRARY</a>
+<a href="#inviteStudent">INVITE STUDENT</a>
+<button type="button" id="logoutBtn">LOG OUT</button>
 </nav>
 
 <main class="admin-container">
 
-    <!-- DASHBOARD -->
-
-    <section id="dashboard">
-
-        <h2>WELCOME, ADMIN</h2>
-
-        <p class="section-description">
-            Manage your students and learning platform.
-        </p>
-
-    </section>
-
-
-    <!-- PUBLISH LESSON -->
-
-    <section class="admin-card" id="publishLesson">
-
-        <h2>PUBLISH NEW LESSON</h2>
-
-        <p class="section-description">
-            Create and publish lessons for your students.
-        </p>
-
-        <form id="publishForm">
-
-            <label for="lessonSubject">SELECT SUBJECT</label>
-
-            <select id="lessonSubject" required>
-                <option value="">LOADING SUBJECTS...</option>
-            </select>
-
-            <label for="lessonCategory">LESSON CATEGORY</label>
-
-            <input
-                type="text"
-                id="lessonCategory"
-                placeholder="Example: Chapter 1"
-            >
-
-            <label for="lessonTitle">LESSON TITLE</label>
-
-            <input
-                type="text"
-                id="lessonTitle"
-                placeholder="Enter lesson title"
-                required
-            >
-
-            <label for="lessonContent">LESSON SUMMARY</label>
-
-            <textarea
-                id="lessonContent"
-                placeholder="Write your lesson summary here..."
-                required
-            ></textarea>
-
-            <label for="lessonExamples">EXAMPLES</label>
-
-            <textarea
-                id="lessonExamples"
-                placeholder="Write lesson examples here..."
-            ></textarea>
-
-            <label for="lessonExercises">EXERCISES</label>
-
-            <textarea
-                id="lessonExercises"
-                placeholder="Write exercises here..."
-            ></textarea>
-
-            <button type="submit" id="publishBtn">
-                PUBLISH LESSON
-            </button>
-
-        </form>
-
-        <p id="publishMessage"
-           class="status-message"
-           role="status"></p>
-
-    </section>
-
-
-    <!-- MANAGE PUBLISHED LESSONS -->
-
-    <section class="admin-card" id="manageLessons">
-
-        <h2>MANAGE PUBLISHED LESSONS</h2>
-
-        <p class="section-description">
-            View and manage all published lessons.
-            This includes manually created lessons and OCR lessons.
-            Deleting a lesson removes it from the students' lessons.
-        </p>
-
-        <button type="button" id="refreshLessonsBtn">
-            REFRESH LESSONS
-        </button>
-
-        <div id="publishedLessonsList">
-            <p class="file-info">Loading lessons...</p>
-        </div>
-
-        <p id="lessonsMessage"
-           class="status-message"
-           role="status"></p>
-
-    </section>
-
-
-    <!-- PDF / IMAGE UPLOAD -->
-
-    <section class="admin-card" id="uploadFile">
-
-        <h2>UPLOAD PDF / IMAGE</h2>
-
-        <p class="section-description">
-            Upload your original lesson documents or images.
-            The uploaded file will be stored securely for processing.
-        </p>
-
-        <form id="uploadForm">
-
-            <label for="uploadSubject">SELECT SUBJECT</label>
-
-            <select id="uploadSubject" required>
-                <option value="">LOADING SUBJECTS...</option>
-            </select>
-
-            <label for="uploadTitle">DOCUMENT TITLE</label>
-
-            <input
-                type="text"
-                id="uploadTitle"
-                placeholder="Example: Biology Chapter 1"
-                required
-            >
-
-            <label for="lessonFile">SELECT PDF OR IMAGE</label>
-
-            <input
-                type="file"
-                id="lessonFile"
-                accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"
-                required
-            >
-
-            <p class="file-info">
-                Supported formats: PDF, JPG, PNG, WEBP.
-                Maximum file size: 20 MB.
-            </p>
-
-            <button type="submit" id="uploadBtn">
-                UPLOAD DOCUMENT
-            </button>
-
-        </form>
-
-        <p id="uploadMessage"
-           class="status-message"
-           role="status"></p>
-
-    </section>
-
-
-    <!-- OCR DOCUMENT LIBRARY -->
-
-    <section class="admin-card" id="ocrLibrary">
-
-        <h2>DOCUMENT LIBRARY</h2>
-
-        <p class="section-description">
-            Review uploaded documents, extract their text
-            and publish lessons to the selected subjects.
-        </p>
-
-        <button type="button" id="refreshUploadsBtn">
-            REFRESH DOCUMENTS
-        </button>
-
-        <div id="uploadsList">
-            <p class="file-info">Loading documents...</p>
-        </div>
-
-        <p id="ocrMessage"
-           class="status-message"
-           role="status"></p>
-
-    </section>
-
-
-    <!-- INVITE STUDENT -->
-
-    <section class="admin-card" id="inviteStudent">
-
-        <h2>INVITE NEW STUDENT</h2>
-
-        <form id="inviteForm">
-
-            <label for="studentName">STUDENT FULL NAME</label>
-
-            <input
-                type="text"
-                id="studentName"
-                placeholder="Enter student's full name"
-                required
-            >
-
-            <label for="studentEmail">STUDENT GMAIL</label>
-
-            <input
-                type="email"
-                id="studentEmail"
-                placeholder="Enter student's Gmail"
-                required
-            >
-
-            <button type="submit" id="inviteBtn">
-                INVITE STUDENT
-            </button>
-
-        </form>
-
-        <p id="inviteMessage"
-           class="status-message"
-           role="status"></p>
-
-    </section>
+<section id="dashboard">
+<h2>WELCOME, ADMIN</h2>
+<p class="section-description">Manage your students and learning platform.</p>
+</section>
+
+<!-- PUBLISH LESSON -->
+<section class="admin-card" id="publishLesson">
+<h2>PUBLISH NEW LESSON</h2>
+<p class="section-description">Create and publish lessons for your students.</p>
+
+<form id="publishForm">
+<label for="lessonSubject">SELECT SUBJECT</label>
+<select id="lessonSubject" required>
+<option value="">LOADING SUBJECTS...</option>
+</select>
+
+<label for="lessonCategory">LESSON CATEGORY</label>
+<input type="text" id="lessonCategory" placeholder="Example: Chapter 1">
+
+<label for="lessonTitle">LESSON TITLE</label>
+<input type="text" id="lessonTitle" placeholder="Enter lesson title" required>
+
+<label for="lessonContent">LESSON SUMMARY</label>
+<textarea id="lessonContent" placeholder="Write your lesson summary here..." required></textarea>
+
+<label for="lessonExamples">EXAMPLES</label>
+<textarea id="lessonExamples" placeholder="Write lesson examples here..."></textarea>
+
+<label for="lessonExercises">EXERCISES</label>
+<textarea id="lessonExercises" placeholder="Write exercises here..."></textarea>
+
+<button type="submit" id="publishBtn">PUBLISH LESSON</button>
+</form>
+
+<p id="publishMessage" class="status-message" role="status"></p>
+</section>
+
+<!-- MANAGE LESSONS -->
+<section class="admin-card" id="manageLessons">
+<h2>MANAGE PUBLISHED LESSONS</h2>
+<p class="section-description">
+View and manage all published lessons, including manually created lessons and OCR lessons.
+</p>
+
+<button type="button" id="refreshLessonsBtn">REFRESH LESSONS</button>
+<div id="publishedLessonsList">
+<p class="file-info">Loading lessons...</p>
+</div>
+<p id="lessonsMessage" class="status-message" role="status"></p>
+</section>
+
+<!-- UPLOAD PDF -->
+<section class="admin-card" id="uploadFile">
+<h2>UPLOAD PDF / IMAGE</h2>
+<p class="section-description">
+Upload your original lesson documents or images.
+</p>
+
+<form id="uploadForm">
+<label for="uploadSubject">SELECT SUBJECT</label>
+<select id="uploadSubject" required>
+<option value="">LOADING SUBJECTS...</option>
+</select>
+
+<label for="uploadTitle">DOCUMENT TITLE</label>
+<input type="text" id="uploadTitle" placeholder="Example: Biology Chapter 1" required>
+
+<label for="lessonFile">SELECT PDF OR IMAGE</label>
+<input type="file" id="lessonFile"
+accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"
+required>
+
+<p class="file-info">
+Supported formats: PDF, JPG, PNG, WEBP. Maximum file size: 20 MB.
+</p>
+
+<button type="submit" id="uploadBtn">UPLOAD DOCUMENT</button>
+</form>
+
+<p id="uploadMessage" class="status-message" role="status"></p>
+</section>
+
+<!-- DOCUMENT LIBRARY -->
+<section class="admin-card" id="ocrLibrary">
+<h2>DOCUMENT LIBRARY</h2>
+<p class="section-description">
+Review uploaded documents, extract their text and publish lessons.
+</p>
+
+<button type="button" id="refreshUploadsBtn">REFRESH DOCUMENTS</button>
+<div id="uploadsList">
+<p class="file-info">Loading documents...</p>
+</div>
+<p id="ocrMessage" class="status-message" role="status"></p>
+</section>
+
+<!-- WHATSAPP INVITATION -->
+<section class="admin-card" id="inviteStudent">
+<h2>INVITE NEW STUDENT</h2>
+
+<p class="section-description">
+Create a unique invitation link for a student and send it through WhatsApp.
+The invitation expires after 24 hours and can only be used once.
+</p>
+
+<form id="inviteForm">
+<label for="studentName">STUDENT FULL NAME</label>
+<input
+type="text"
+id="studentName"
+placeholder="Enter student's full name"
+maxlength="100"
+required
+>
+
+<button type="submit" id="inviteBtn">
+CREATE WHATSAPP INVITE
+</button>
+</form>
+
+<p id="inviteMessage" class="status-message" role="status"></p>
+
+<div id="inviteResult" class="invite-result" hidden>
+<strong style="color:#00d9ff">INVITATION LINK CREATED</strong>
+<p class="file-info">Send this private link to the student using WhatsApp.</p>
+
+<p id="inviteLink" class="invite-link"></p>
+
+<button type="button" id="copyInviteBtn" class="copy-btn">
+COPY INVITATION LINK
+</button>
+
+<a id="whatsappInviteBtn" class="whatsapp-btn"
+target="_blank" rel="noopener noreferrer">
+SEND THROUGH WHATSAPP
+</a>
+
+<p class="file-info">
+Important: This link is private, expires after 24 hours and works only once.
+</p>
+</div>
+</section>
 
 </main>
-
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 
 <script>
+"use strict";
+
+/* ELEMENTS */
+const publishForm = document.getElementById("publishForm");
+const publishBtn = document.getElementById("publishBtn");
+const publishMessage = document.getElementById("publishMessage");
 
-    const publishForm = document.getElementById("publishForm");
-    const publishBtn = document.getElementById("publishBtn");
-    const publishMessage = document.getElementById("publishMessage");
+const uploadForm = document.getElementById("uploadForm");
+const uploadBtn = document.getElementById("uploadBtn");
+const uploadMessage = document.getElementById("uploadMessage");
 
-    const uploadForm = document.getElementById("uploadForm");
-    const uploadBtn = document.getElementById("uploadBtn");
-    const uploadMessage = document.getElementById("uploadMessage");
-
-    const inviteForm = document.getElementById("inviteForm");
-    const inviteBtn = document.getElementById("inviteBtn");
-    const inviteMessage = document.getElementById("inviteMessage");
-
-    const subjectSelect = document.getElementById("lessonSubject");
-    const uploadSubject = document.getElementById("uploadSubject");
-
-    const uploadsList = document.getElementById("uploadsList");
-    const ocrMessage = document.getElementById("ocrMessage");
-
-    const publishedLessonsList =
-        document.getElementById("publishedLessonsList");
-
-    const lessonsMessage =
-        document.getElementById("lessonsMessage");
-
-    const MAX_FILE_SIZE = 20 * 1024 * 1024;
-
-    const ALLOWED_TYPES = [
-        "application/pdf",
-        "image/jpeg",
-        "image/png",
-        "image/webp"
-    ];
-
-    let currentAdmin = null;
-    let subjectsMap = {};
-
-
-    // CHECK ADMIN
-
-    async function checkAdmin() {
-
-        const { data: { user }, error } =
-            await supabaseClient.auth.getUser();
-
-        if (error || !user) {
-            window.location.href = "login.html";
-            return false;
-        }
-
-        const { data: profile, error: profileError } =
-            await supabaseClient
-                .from("profiles")
-                .select("role")
-                .eq("id", user.id)
-                .single();
-
-        if (profileError || profile?.role !== "admin") {
-
-            await supabaseClient.auth.signOut();
-
-            window.location.href = "login.html";
-
-            return false;
-        }
-
-        currentAdmin = user;
-
-        return true;
-    }
-
-
-    // LOAD SUBJECTS
-
-    async function loadSubjects() {
-
-        subjectSelect.innerHTML =
-            '<option value="">LOADING...</option>';
-
-        uploadSubject.innerHTML =
-            '<option value="">LOADING...</option>';
-
-        const { data, error } =
-            await supabaseClient
-                .from("subjects")
-                .select("id, name")
-                .order("name");
-
-        if (error) {
-
-            subjectSelect.innerHTML =
-                '<option value="">FAILED TO LOAD SUBJECTS</option>';
-
-            uploadSubject.innerHTML =
-                '<option value="">FAILED TO LOAD SUBJECTS</option>';
-
-            publishMessage.textContent = error.message;
-
-            return;
-        }
-
-        subjectsMap = {};
-
-        subjectSelect.innerHTML =
-            '<option value="">SELECT SUBJECT</option>';
-
-        uploadSubject.innerHTML =
-            '<option value="">SELECT SUBJECT</option>';
-
-        data.forEach(function(subject) {
-
-            subjectsMap[subject.id] = subject.name;
-
-            const option1 = document.createElement("option");
-
-            option1.value = subject.id;
-            option1.textContent = subject.name;
-
-            subjectSelect.appendChild(option1);
-
-            const option2 = document.createElement("option");
-
-            option2.value = subject.id;
-            option2.textContent = subject.name;
-
-            uploadSubject.appendChild(option2);
-
-        });
-
-    }
-
-
-    // PUBLISH LESSON
-
-    publishForm.addEventListener("submit", async function(event) {
-
-        event.preventDefault();
-
-        if (!currentAdmin) {
-            publishMessage.textContent =
-                "Admin authentication is required.";
-            return;
-        }
-
-        const subjectId = subjectSelect.value;
-
-        const category =
-            document.getElementById("lessonCategory")
-                .value.trim() || "General";
-
-        const title =
-            document.getElementById("lessonTitle")
-                .value.trim();
-
-        const content =
-            document.getElementById("lessonContent")
-                .value.trim();
-
-        const examples =
-            document.getElementById("lessonExamples")
-                .value.trim();
-
-        const exercises =
-            document.getElementById("lessonExercises")
-                .value.trim();
-
-        if (!subjectId || !title || !content) {
-
-            publishMessage.textContent =
-                "Please complete all required fields.";
-
-            return;
-        }
-
-        publishBtn.disabled = true;
-        publishBtn.textContent = "PUBLISHING...";
-
-        publishMessage.textContent = "";
-
-        try {
-
-            const { error } =
-                await supabaseClient
-                    .from("lessons")
-                    .insert({
-
-                        subject_id: subjectId,
-                        category: category,
-                        title: title,
-                        content: content,
-                        examples: examples,
-                        exercises: exercises,
-                        published: true,
-                        published_at: new Date().toISOString(),
-                        created_by: currentAdmin.id
-
-                    });
-
-            if (error) throw error;
-
-            publishMessage.textContent =
-                "SUCCESS! LESSON PUBLISHED.";
-
-            publishMessage.style.color = "#00d9ff";
-
-            publishForm.reset();
-
-            await loadPublishedLessons();
-
-        } catch (error) {
-
-            publishMessage.textContent =
-                error.message || "Failed to publish lesson.";
-
-            publishMessage.style.color = "#ff7777";
-
-        } finally {
-
-            publishBtn.disabled = false;
-            publishBtn.textContent = "PUBLISH LESSON";
-
-        }
-
-    });
-
-
-    // LOAD ALL PUBLISHED LESSONS
-
-    async function loadPublishedLessons() {
-
-        publishedLessonsList.textContent =
-            "Loading published lessons...";
-
-        lessonsMessage.textContent = "";
-
-        try {
-
-            const { data, error } =
-                await supabaseClient
-                    .from("lessons")
-                    .select(`
-                        id,
-                        subject_id,
-                        category,
-                        title,
-                        published,
-                        published_at,
-                        created_at
-                    `)
-                    .eq("published", true)
-                    .order("created_at", { ascending: false });
-
-            if (error) throw error;
-
-            publishedLessonsList.innerHTML = "";
-
-            if (!data || data.length === 0) {
-
-                publishedLessonsList.textContent =
-                    "No published lessons found.";
-
-                return;
-            }
-
-            data.forEach(function(lesson) {
-
-                const card = document.createElement("div");
-
-                card.className = "published-lesson-card";
-
-                const title = document.createElement("h3");
-
-                title.textContent = lesson.title || "Untitled lesson";
-
-                const details = document.createElement("div");
-
-                details.className = "lesson-details";
-
-                const subjectName =
-                    subjectsMap[lesson.subject_id] || "Unknown subject";
-
-                const subjectLine = document.createElement("div");
-
-                subjectLine.textContent =
-                    "SUBJECT: " + subjectName;
-
-                const categoryLine = document.createElement("div");
-
-                categoryLine.textContent =
-                    "CATEGORY: " + (lesson.category || "General");
-
-                const dateLine = document.createElement("div");
-
-                const lessonDate =
-                    lesson.published_at || lesson.created_at;
-
-                dateLine.textContent =
-                    "PUBLISHED: " +
-                    (lessonDate
-                        ? new Date(lessonDate).toLocaleDateString()
-                        : "Unknown");
-
-                details.append(
-                    subjectLine,
-                    categoryLine,
-                    dateLine
-                );
-
-                const source = document.createElement("span");
-
-                source.className = "lesson-source";
-
-                source.textContent =
-                    lesson.category === "PDF Upload"
-                        ? "OCR / PDF LESSON"
-                        : "PUBLISHED LESSON";
-
-                const deleteButton = document.createElement("button");
-
-                deleteButton.type = "button";
-
-                deleteButton.className = "delete-lesson-btn";
-
-                deleteButton.textContent = "DELETE LESSON";
-
-                deleteButton.dataset.action = "delete-lesson";
-
-                deleteButton.dataset.id = lesson.id;
-
-                card.append(
-                    title,
-                    details,
-                    source,
-                    deleteButton
-                );
-
-                publishedLessonsList.appendChild(card);
-
-            });
-
-        } catch (error) {
-
-            console.error("Load lessons error:", error);
-
-            publishedLessonsList.textContent =
-                "Failed to load lessons: " + error.message;
-
-        }
-
-    }
-
-
-    // DELETE PUBLISHED LESSON
-
-    async function deletePublishedLesson(lessonId, button) {
-
-        if (!currentAdmin) {
-
-            lessonsMessage.textContent =
-                "Admin authentication is required.";
-
-            lessonsMessage.style.color = "#ff7777";
-
-            return;
-        }
-
-        const confirmed = window.confirm(
-            "Are you sure you want to delete this lesson?\n\n" +
-            "It will also disappear from the students' lessons.\n\n" +
-            "This action cannot be undone."
-        );
-
-        if (!confirmed) return;
-
-        button.disabled = true;
-        button.textContent = "DELETING...";
-
-        lessonsMessage.textContent = "";
-
-        try {
-
-            const { data, error } =
-                await supabaseClient
-                    .from("lessons")
-                    .delete()
-                    .eq("id", lessonId)
-                    .eq("published", true)
-                    .select("id");
-
-            if (error) throw error;
-
-            if (!data || data.length === 0) {
-
-                throw new Error(
-                    "Lesson was not deleted. It may already be removed or you may not have permission."
-                );
-
-            }
-
-            lessonsMessage.textContent =
-                "SUCCESS! LESSON DELETED. STUDENTS CAN NO LONGER SEE IT.";
-
-            lessonsMessage.style.color = "#00d9ff";
-
-            await loadPublishedLessons();
-
-        } catch (error) {
-
-            console.error("Delete lesson error:", error);
-
-            lessonsMessage.textContent =
-                error.message || "Failed to delete lesson.";
-
-            lessonsMessage.style.color = "#ff7777";
-
-            button.disabled = false;
-            button.textContent = "DELETE LESSON";
-
-        }
-
-    }
-
-
-    // PUBLISHED LESSON BUTTON ACTIONS
-
-    publishedLessonsList.addEventListener(
-        "click",
-        async function(event) {
-
-            const button =
-                event.target.closest("button[data-action]");
-
-            if (!button) return;
-
-            if (button.dataset.action === "delete-lesson") {
-
-                await deletePublishedLesson(
-                    button.dataset.id,
-                    button
-                );
-
-            }
-
-        }
-    );
-
-
-    // REFRESH PUBLISHED LESSONS
-
-    document.getElementById("refreshLessonsBtn")
-        .addEventListener("click", loadPublishedLessons);
-
-
-    // UPLOAD PDF / IMAGE
-
-    uploadForm.addEventListener("submit", async function(event) {
-
-        event.preventDefault();
-
-        if (!currentAdmin) {
-
-            uploadMessage.textContent =
-                "Admin authentication is required.";
-
-            uploadMessage.style.color = "#ff7777";
-
-            return;
-        }
-
-        const subjectId = uploadSubject.value;
-
-        const title =
-            document.getElementById("uploadTitle")
-                .value.trim();
-
-        const fileInput =
-            document.getElementById("lessonFile");
-
-        const file = fileInput.files[0];
-
-        if (!subjectId || !title || !file) {
-
-            uploadMessage.textContent =
-                "Please complete all required fields.";
-
-            uploadMessage.style.color = "#ff7777";
-
-            return;
-        }
-
-        if (!ALLOWED_TYPES.includes(file.type)) {
-
-            uploadMessage.textContent =
-                "Unsupported file type. Please select PDF, JPG, PNG or WEBP.";
-
-            uploadMessage.style.color = "#ff7777";
-
-            return;
-        }
-
-        if (file.size > MAX_FILE_SIZE) {
-
-            uploadMessage.textContent =
-                "File is too large. Maximum size is 20 MB.";
-
-            uploadMessage.style.color = "#ff7777";
-
-            return;
-        }
-
-        uploadBtn.disabled = true;
-        uploadBtn.textContent = "UPLOADING...";
-
-        uploadMessage.textContent =
-            "Please wait while your document is uploaded.";
-
-        uploadMessage.style.color = "#00d9ff";
-
-        let uploadedPath = null;
-
-        try {
-
-            const safeFileName = file.name
-                .replace(/[^a-zA-Z0-9._-]/g, "_")
-                .slice(-100);
-
-            const filePath =
-                currentAdmin.id + "/" +
-                Date.now() + "-" +
-                safeFileName;
-
-            const { data: storageData, error: storageError } =
-                await supabaseClient
-                    .storage
-                    .from("lesson-files")
-                    .upload(filePath, file, {
-                        cacheControl: "3600",
-                        upsert: false,
-                        contentType: file.type
-                    });
-
-            if (storageError) throw storageError;
-
-            uploadedPath = storageData.path;
-
-            const { error: databaseError } =
-                await supabaseClient
-                    .from("lesson_uploads")
-                    .insert({
-
-                        subject_id: subjectId,
-                        title: title,
-                        file_path: uploadedPath,
-                        file_name: file.name,
-                        mime_type: file.type,
-                        file_size: file.size,
-                        status: "pending_ocr",
-                        created_by: currentAdmin.id
-
-                    });
-
-            if (databaseError) throw databaseError;
-
-            uploadMessage.textContent =
-                "SUCCESS! DOCUMENT UPLOADED AND SAVED.";
-
-            uploadMessage.style.color = "#00d9ff";
-
-            uploadForm.reset();
-
-            await loadUploads();
-
-        } catch (error) {
-
-            if (uploadedPath) {
-
-                const { error: cleanupError } =
-                    await supabaseClient
-                        .storage
-                        .from("lesson-files")
-                        .remove([uploadedPath]);
-
-                if (cleanupError) {
-                    console.error(
-                        "File cleanup failed:",
-                        cleanupError.message
-                    );
-                }
-            }
-
-            console.error("Upload error:", error);
-
-            uploadMessage.textContent =
-                error.message || "Document upload failed.";
-
-            uploadMessage.style.color = "#ff7777";
-
-        } finally {
-
-            uploadBtn.disabled = false;
-            uploadBtn.textContent = "UPLOAD DOCUMENT";
-
-        }
-
-    });
-
-
-    // LOAD DOCUMENT LIBRARY
-
-    async function loadUploads() {
-
-        uploadsList.textContent = "Loading documents...";
-
-        const { data, error } =
-            await supabaseClient
-                .from("lesson_uploads")
-                .select(`
-                    id,
-                    title,
-                    file_name,
-                    mime_type,
-                    file_size,
-                    subject_id,
-                    status,
-                    extracted_text,
-                    created_at
-                `)
-                .order("created_at", { ascending: false });
-
-        if (error) {
-
-            uploadsList.textContent = error.message;
-
-            return;
-        }
-
-        uploadsList.innerHTML = "";
-
-        if (!data || data.length === 0) {
-
-            uploadsList.textContent =
-                "No documents uploaded yet.";
-
-            return;
-        }
-
-        data.forEach(function(doc) {
-
-            const card = document.createElement("div");
-
-            card.className = "document-card";
-
-            const title = document.createElement("h3");
-
-            title.textContent = doc.title;
-
-            const fileName = document.createElement("p");
-
-            fileName.className = "file-info";
-            fileName.textContent = doc.file_name;
-
-            const status = document.createElement("p");
-
-            status.className = "document-status";
-            status.textContent =
-                "STATUS: " + doc.status.toUpperCase();
-
-            card.append(title, fileName, status);
-
-
-            if (doc.status === "ocr_completed") {
-
-                const textLabel = document.createElement("label");
-
-                textLabel.textContent =
-                    "REVIEW EXTRACTED TEXT";
-
-                const textArea = document.createElement("textarea");
-
-                textArea.value = doc.extracted_text || "";
-
-                textArea.id = "ocr-text-" + doc.id;
-
-                const publishButton =
-                    document.createElement("button");
-
-                publishButton.type = "button";
-
-                publishButton.textContent =
-                    "APPROVE & PUBLISH";
-
-                publishButton.dataset.action = "publish";
-
-                publishButton.dataset.id = doc.id;
-
-                card.append(
-                    textLabel,
-                    textArea,
-                    publishButton
-                );
-
-            }
-
-            else if (
-                doc.status !== "published" &&
-                doc.status !== "processing"
-            ) {
-
-                const extractButton =
-                    document.createElement("button");
-
-                extractButton.type = "button";
-
-                extractButton.textContent =
-                    doc.status === "ocr_failed"
-                        ? "RETRY OCR"
-                        : "EXTRACT TEXT";
-
-                extractButton.dataset.action = "extract";
-
-                extractButton.dataset.id = doc.id;
-
-                card.appendChild(extractButton);
-
-            }
-
-            else if (doc.status === "processing") {
-
-                const waiting = document.createElement("p");
-
-                waiting.className = "file-info";
-
-                waiting.textContent =
-                    "OCR is processing. Refresh later.";
-
-                card.appendChild(waiting);
-
-            }
-
-            else {
-
-                const published = document.createElement("p");
-
-                published.className = "file-info";
-
-                published.textContent =
-                    "This document has been published.";
-
-                card.appendChild(published);
-
-            }
-
-            uploadsList.appendChild(card);
-
-        });
-
-    }
-
-
-    // PROCESS OCR
-
-    async function processDocument(uploadId, button) {
-
-        button.disabled = true;
-        button.textContent = "EXTRACTING TEXT...";
-
-        ocrMessage.textContent = "Checking login session...";
-        ocrMessage.style.color = "#00d9ff";
-
-        try {
-
-            const { data: sessionData, error: sessionError } =
-                await supabaseClient.auth.getSession();
-
-            if (sessionError) throw sessionError;
-
-            const accessToken =
-                sessionData.session?.access_token;
-
-            if (!accessToken) {
-                throw new Error(
-                    "No active session. Please log in again."
-                );
-            }
-
-            ocrMessage.textContent =
-                "Sending document for OCR...";
-
-            const { data, error } =
-                await supabaseClient.functions.invoke(
-                    "process-lesson-ocr",
-                    {
-                        body: {
-                            upload_id: uploadId
-                        },
-                        headers: {
-                            Authorization: `Bearer ${accessToken}`
-                        }
-                    }
-                );
-
-            if (error) {
-
-                console.error("OCR FUNCTION ERROR:", error);
-
-                if (error.context instanceof Response) {
-
-                    const responseBody =
-                        await error.context.clone().text();
-
-                    throw new Error(
-                        "HTTP " + error.context.status +
-                        " — " + responseBody
-                    );
-                }
-
-                throw error;
-            }
-
-            if (data?.error) {
-                throw new Error(data.error);
-            }
-
-            ocrMessage.textContent =
-                "OCR COMPLETED! REVIEW THE EXTRACTED TEXT.";
-
-            ocrMessage.style.color = "#00d9ff";
-
-        } catch (error) {
-
-            console.error("OCR ERROR:", error);
-
-            ocrMessage.textContent =
-                error.message || "OCR processing failed.";
-
-            ocrMessage.style.color = "#ff7777";
-
-        } finally {
-
-            button.disabled = false;
-            button.textContent = "EXTRACT TEXT";
-
-            await loadUploads();
-
-        }
-
-    }
-
-
-    // APPROVE AND PUBLISH EXTRACTED TEXT
-
-    async function publishExtractedDocument(uploadId, button) {
-
-        const textArea =
-            document.getElementById("ocr-text-" + uploadId);
-
-        if (!textArea || !textArea.value.trim()) {
-
-            ocrMessage.textContent =
-                "Extracted text is empty.";
-
-            ocrMessage.style.color = "#ff7777";
-
-            return;
-        }
-
-        const content = textArea.value.trim();
-
-        button.disabled = true;
-        button.textContent = "PUBLISHING...";
-
-        ocrMessage.textContent = "";
-
-        try {
-
-            const { data: doc, error: docError } =
-                await supabaseClient
-                    .from("lesson_uploads")
-                    .select("id, title, subject_id, status")
-                    .eq("id", uploadId)
-                    .single();
-
-            if (docError) throw docError;
-
-            if (doc.status !== "ocr_completed") {
-
-                throw new Error(
-                    "Document is not ready for publishing."
-                );
-
-            }
-
-            const { error: lessonError } =
-                await supabaseClient
-                    .from("lessons")
-                    .insert({
-
-                        subject_id: doc.subject_id,
-                        category: "PDF Upload",
-                        title: doc.title,
-                        content: content,
-                        examples: "",
-                        exercises: "",
-                        published: true,
-                        published_at: new Date().toISOString(),
-                        created_by: currentAdmin.id
-
-                    });
-
-            if (lessonError) throw lessonError;
-
-            const { error: updateError } =
-                await supabaseClient
-                    .from("lesson_uploads")
-                    .update({
-
-                        status: "published",
-                        extracted_text: content
-
-                    })
-                    .eq("id", uploadId);
-
-            if (updateError) {
-
-                throw new Error(
-                    "Lesson was published, but document status update failed: " +
-                    updateError.message
-                );
-
-            }
-
-            ocrMessage.textContent =
-                "SUCCESS! LESSON PUBLISHED.";
-
-            ocrMessage.style.color = "#00d9ff";
-
-            await loadUploads();
-            await loadPublishedLessons();
-
-        } catch (error) {
-
-            console.error("Publishing error:", error);
-
-            ocrMessage.textContent =
-                error.message || "Publishing failed.";
-
-            ocrMessage.style.color = "#ff7777";
-
-            button.disabled = false;
-            button.textContent = "APPROVE & PUBLISH";
-
-        }
-
-    }
-
-
-    // DOCUMENT BUTTON ACTIONS
-
-    uploadsList.addEventListener("click", async function(event) {
-
-        const button =
-            event.target.closest("button[data-action]");
-
-        if (!button) return;
-
-        const uploadId = button.dataset.id;
-
-        if (button.dataset.action === "extract") {
-
-            await processDocument(uploadId, button);
-
-        }
-
-        if (button.dataset.action === "publish") {
-
-            await publishExtractedDocument(uploadId, button);
-
-        }
-
-    });
-
-
-    // REFRESH DOCUMENTS
-
-    document.getElementById("refreshUploadsBtn")
-        .addEventListener("click", loadUploads);
-
-
-    // INVITE STUDENT
-
-    inviteForm.addEventListener("submit", async function(event) {
-
-        event.preventDefault();
-
-        const full_name =
-            document.getElementById("studentName")
-                .value.trim();
-
-        const email =
-            document.getElementById("studentEmail")
-                .value.trim();
-
-        inviteBtn.disabled = true;
-        inviteBtn.textContent = "SENDING INVITATION...";
-
-        inviteMessage.textContent = "";
-
-        try {
-
-            const { data, error } =
-                await supabaseClient.functions.invoke(
-                    "invite-student",
-                    {
-                        body: {
-                            full_name,
-                            email
-                        }
-                    }
-                );
-
-            if (error) throw error;
-
-            if (data?.error) {
-                throw new Error(data.error);
-            }
-
-            inviteMessage.textContent =
-                "INVITATION SENT SUCCESSFULLY!";
-
-            inviteMessage.style.color = "#00d9ff";
-
-            inviteForm.reset();
-
-        } catch (error) {
-
-            inviteMessage.textContent =
-                error.message || "Invitation failed.";
-
-            inviteMessage.style.color = "#ff7777";
-
-        } finally {
-
-            inviteBtn.disabled = false;
-            inviteBtn.textContent = "INVITE STUDENT";
-
-        }
-
-    });
-
-
-    // LOG OUT
-
-    document.getElementById("logoutBtn")
-        .addEventListener("click", async function() {
-
-            await supabaseClient.auth.signOut();
-
-            window.location.href = "login.html";
-
-        });
-
-
-    // START ADMIN DASHBOARD
-
-    async function startAdminDashboard() {
-
-        const isAdmin = await checkAdmin();
-
-        if (!isAdmin) return;
-
-        await loadSubjects();
-
-        await loadUploads();
-
-        await loadPublishedLessons();
-
-    }
-
-    startAdminDashboard();
+const inviteForm = document.getElementById("inviteForm");
+const inviteBtn = document.getElementById("inviteBtn");
+const inviteMessage = document.getElementById("inviteMessage");
+
+const subjectSelect = document.getElementById("lessonSubject");
+const uploadSubject = document.getElementById("uploadSubject");
+
+const uploadsList = document.getElementById("uploadsList");
+const ocrMessage = document.getElementById("ocrMessage");
+
+const publishedLessonsList =
+document.getElementById("publishedLessonsList");
+
+const lessonsMessage =
+document.getElementById("lessonsMessage");
+
+const inviteResult = document.getElementById("inviteResult");
+
+const MAX_FILE_SIZE = 20 * 1024 * 1024;
+
+const ALLOWED_TYPES = [
+"application/pdf",
+"image/jpeg",
+"image/png",
+"image/webp"
+];
+
+let currentAdmin = null;
+let subjectsMap = {};
+let latestInviteLink = "";
+
+
+/* CHECK ADMIN */
+async function checkAdmin() {
+const {data:{user},error} = await supabaseClient.auth.getUser();
+
+if(error || !user) {
+window.location.href = "login.html";
+return false;
+}
+
+const {data:profile,error:profileError} = await supabaseClient
+.from("profiles")
+.select("role")
+.eq("id",user.id)
+.single();
+
+if(profileError || profile?.role !== "admin") {
+await supabaseClient.auth.signOut();
+window.location.href = "login.html";
+return false;
+}
+
+currentAdmin = user;
+return true;
+}
+
+
+/* LOAD SUBJECTS */
+async function loadSubjects() {
+subjectSelect.innerHTML = '<option value="">LOADING...</option>';
+uploadSubject.innerHTML = '<option value="">LOADING...</option>';
+
+const {data,error} = await supabaseClient
+.from("subjects")
+.select("id,name")
+.order("name");
+
+if(error) {
+subjectSelect.innerHTML = '<option value="">FAILED TO LOAD SUBJECTS</option>';
+uploadSubject.innerHTML = '<option value="">FAILED TO LOAD SUBJECTS</option>';
+publishMessage.textContent = error.message;
+return;
+}
+
+subjectsMap = {};
+subjectSelect.innerHTML = '<option value="">SELECT SUBJECT</option>';
+uploadSubject.innerHTML = '<option value="">SELECT SUBJECT</option>';
+
+data.forEach(subject => {
+subjectsMap[subject.id] = subject.name;
+
+const option1 = document.createElement("option");
+option1.value = subject.id;
+option1.textContent = subject.name;
+subjectSelect.appendChild(option1);
+
+const option2 = document.createElement("option");
+option2.value = subject.id;
+option2.textContent = subject.name;
+uploadSubject.appendChild(option2);
+});
+}
+
+
+/* PUBLISH LESSON */
+publishForm.addEventListener("submit",async event => {
+event.preventDefault();
+
+if(!currentAdmin) {
+publishMessage.textContent = "Admin authentication is required.";
+return;
+}
+
+const subjectId = subjectSelect.value;
+const category = document.getElementById("lessonCategory").value.trim() || "General";
+const title = document.getElementById("lessonTitle").value.trim();
+const content = document.getElementById("lessonContent").value.trim();
+const examples = document.getElementById("lessonExamples").value.trim();
+const exercises = document.getElementById("lessonExercises").value.trim();
+
+if(!subjectId || !title || !content) {
+publishMessage.textContent = "Please complete all required fields.";
+return;
+}
+
+publishBtn.disabled = true;
+publishBtn.textContent = "PUBLISHING...";
+publishMessage.textContent = "";
+
+try {
+const {error} = await supabaseClient.from("lessons").insert({
+subject_id:subjectId,
+category,
+title,
+content,
+examples,
+exercises,
+published:true,
+published_at:new Date().toISOString(),
+created_by:currentAdmin.id
+});
+
+if(error) throw error;
+
+publishMessage.textContent = "SUCCESS! LESSON PUBLISHED.";
+publishMessage.style.color = "#00d9ff";
+publishForm.reset();
+await loadPublishedLessons();
+
+} catch(error) {
+publishMessage.textContent = error.message || "Failed to publish lesson.";
+publishMessage.style.color = "#ff7777";
+} finally {
+publishBtn.disabled = false;
+publishBtn.textContent = "PUBLISH LESSON";
+}
+});
+
+
+/* LOAD PUBLISHED LESSONS */
+async function loadPublishedLessons() {
+publishedLessonsList.textContent = "Loading published lessons...";
+lessonsMessage.textContent = "";
+
+try {
+const {data,error} = await supabaseClient
+.from("lessons")
+.select("id,subject_id,category,title,published,published_at,created_at")
+.eq("published",true)
+.order("created_at",{ascending:false});
+
+if(error) throw error;
+
+publishedLessonsList.innerHTML = "";
+
+if(!data || data.length === 0) {
+publishedLessonsList.textContent = "No published lessons found.";
+return;
+}
+
+data.forEach(lesson => {
+const card = document.createElement("div");
+card.className = "published-lesson-card";
+
+const title = document.createElement("h3");
+title.textContent = lesson.title || "Untitled lesson";
+
+const details = document.createElement("div");
+details.className = "lesson-details";
+
+const subjectLine = document.createElement("div");
+subjectLine.textContent = "SUBJECT: " + (subjectsMap[lesson.subject_id] || "Unknown subject");
+
+const categoryLine = document.createElement("div");
+categoryLine.textContent = "CATEGORY: " + (lesson.category || "General");
+
+const dateLine = document.createElement("div");
+const date = lesson.published_at || lesson.created_at;
+dateLine.textContent = "PUBLISHED: " + (date ? new Date(date).toLocaleDateString() : "Unknown");
+
+details.append(subjectLine,categoryLine,dateLine);
+
+const source = document.createElement("span");
+source.className = "lesson-source";
+source.textContent = lesson.category === "PDF Upload" ? "OCR / PDF LESSON" : "PUBLISHED LESSON";
+
+const deleteButton = document.createElement("button");
+deleteButton.type = "button";
+deleteButton.className = "delete-lesson-btn";
+deleteButton.textContent = "DELETE LESSON";
+deleteButton.dataset.action = "delete-lesson";
+deleteButton.dataset.id = lesson.id;
+
+card.append(title,details,source,deleteButton);
+publishedLessonsList.appendChild(card);
+});
+
+} catch(error) {
+console.error("Load lessons error:",error);
+publishedLessonsList.textContent = "Failed to load lessons: " + error.message;
+}
+}
+
+
+/* DELETE LESSON */
+async function deletePublishedLesson(lessonId,button) {
+if(!currentAdmin) {
+lessonsMessage.textContent = "Admin authentication is required.";
+return;
+}
+
+const confirmed = window.confirm(
+"Are you sure you want to delete this lesson?\n\nIt will disappear from students' lessons.\n\nThis action cannot be undone."
+);
+
+if(!confirmed) return;
+
+button.disabled = true;
+button.textContent = "DELETING...";
+
+try {
+const {data,error} = await supabaseClient
+.from("lessons")
+.delete()
+.eq("id",lessonId)
+.eq("published",true)
+.select("id");
+
+if(error) throw error;
+if(!data || data.length === 0) throw new Error("Lesson was not deleted.");
+
+lessonsMessage.textContent = "SUCCESS! LESSON DELETED.";
+lessonsMessage.style.color = "#00d9ff";
+await loadPublishedLessons();
+
+} catch(error) {
+lessonsMessage.textContent = error.message || "Failed to delete lesson.";
+lessonsMessage.style.color = "#ff7777";
+button.disabled = false;
+button.textContent = "DELETE LESSON";
+}
+}
+
+publishedLessonsList.addEventListener("click",async event => {
+const button = event.target.closest("button[data-action]");
+if(!button) return;
+
+if(button.dataset.action === "delete-lesson") {
+await deletePublishedLesson(button.dataset.id,button);
+}
+});
+
+document.getElementById("refreshLessonsBtn")
+.addEventListener("click",loadPublishedLessons);
+
+
+/* UPLOAD PDF / IMAGE */
+uploadForm.addEventListener("submit",async event => {
+event.preventDefault();
+
+if(!currentAdmin) {
+uploadMessage.textContent = "Admin authentication is required.";
+return;
+}
+
+const subjectId = uploadSubject.value;
+const title = document.getElementById("uploadTitle").value.trim();
+const file = document.getElementById("lessonFile").files[0];
+
+if(!subjectId || !title || !file) {
+uploadMessage.textContent = "Please complete all required fields.";
+return;
+}
+
+if(!ALLOWED_TYPES.includes(file.type)) {
+uploadMessage.textContent = "Unsupported file type.";
+return;
+}
+
+if(file.size > MAX_FILE_SIZE) {
+uploadMessage.textContent = "File is too large. Maximum size is 20 MB.";
+return;
+}
+
+uploadBtn.disabled = true;
+uploadBtn.textContent = "UPLOADING...";
+uploadMessage.textContent = "Uploading document...";
+
+let uploadedPath = null;
+
+try {
+const safeFileName = file.name
+.replace(/[^a-zA-Z0-9._-]/g,"_")
+.slice(-100);
+
+const filePath = currentAdmin.id + "/" + Date.now() + "-" + safeFileName;
+
+const {data:storageData,error:storageError} = await supabaseClient
+.storage.from("lesson-files")
+.upload(filePath,file,{
+cacheControl:"3600",
+upsert:false,
+contentType:file.type
+});
+
+if(storageError) throw storageError;
+
+uploadedPath = storageData.path;
+
+const {error:databaseError} = await supabaseClient
+.from("lesson_uploads")
+.insert({
+subject_id:subjectId,
+title,
+file_path:uploadedPath,
+file_name:file.name,
+mime_type:file.type,
+file_size:file.size,
+status:"pending_ocr",
+created_by:currentAdmin.id
+});
+
+if(databaseError) throw databaseError;
+
+uploadMessage.textContent = "SUCCESS! DOCUMENT UPLOADED AND SAVED.";
+uploadMessage.style.color = "#00d9ff";
+uploadForm.reset();
+await loadUploads();
+
+} catch(error) {
+if(uploadedPath) {
+const {error:cleanupError} = await supabaseClient
+.storage.from("lesson-files")
+.remove([uploadedPath]);
+
+if(cleanupError) console.error("File cleanup failed:",cleanupError.message);
+}
+
+console.error("Upload error:",error);
+uploadMessage.textContent = error.message || "Document upload failed.";
+uploadMessage.style.color = "#ff7777";
+
+} finally {
+uploadBtn.disabled = false;
+uploadBtn.textContent = "UPLOAD DOCUMENT";
+}
+});
+
+
+/* LOAD DOCUMENT LIBRARY */
+async function loadUploads() {
+uploadsList.textContent = "Loading documents...";
+
+const {data,error} = await supabaseClient
+.from("lesson_uploads")
+.select("id,title,file_name,mime_type,file_size,subject_id,status,extracted_text,created_at")
+.order("created_at",{ascending:false});
+
+if(error) {
+uploadsList.textContent = error.message;
+return;
+}
+
+uploadsList.innerHTML = "";
+
+if(!data || data.length === 0) {
+uploadsList.textContent = "No documents uploaded yet.";
+return;
+}
+
+data.forEach(doc => {
+const card = document.createElement("div");
+card.className = "document-card";
+
+const title = document.createElement("h3");
+title.textContent = doc.title;
+
+const fileName = document.createElement("p");
+fileName.className = "file-info";
+fileName.textContent = doc.file_name;
+
+const status = document.createElement("p");
+status.className = "document-status";
+status.textContent = "STATUS: " + (doc.status || "unknown").toUpperCase();
+
+card.append(title,fileName,status);
+
+if(doc.status === "ocr_completed") {
+const textLabel = document.createElement("label");
+textLabel.textContent = "REVIEW EXTRACTED TEXT";
+
+const textArea = document.createElement("textarea");
+textArea.value = doc.extracted_text || "";
+textArea.id = "ocr-text-" + doc.id;
+
+const publishButton = document.createElement("button");
+publishButton.type = "button";
+publishButton.textContent = "APPROVE & PUBLISH";
+publishButton.dataset.action = "publish";
+publishButton.dataset.id = doc.id;
+
+card.append(textLabel,textArea,publishButton);
+
+} else if(doc.status !== "published" && doc.status !== "processing") {
+const extractButton = document.createElement("button");
+extractButton.type = "button";
+extractButton.textContent = doc.status === "ocr_failed" ? "RETRY OCR" : "EXTRACT TEXT";
+extractButton.dataset.action = "extract";
+extractButton.dataset.id = doc.id;
+card.appendChild(extractButton);
+
+} else if(doc.status === "processing") {
+const waiting = document.createElement("p");
+waiting.className = "file-info";
+waiting.textContent = "OCR is processing. Refresh later.";
+card.appendChild(waiting);
+
+} else {
+const published = document.createElement("p");
+published.className = "file-info";
+published.textContent = "This document has been published.";
+card.appendChild(published);
+}
+
+uploadsList.appendChild(card);
+});
+}
+
+
+/* PROCESS OCR */
+async function processDocument(uploadId,button) {
+button.disabled = true;
+button.textContent = "EXTRACTING TEXT...";
+ocrMessage.textContent = "Checking login session...";
+
+try {
+const {data:sessionData,error:sessionError} =
+await supabaseClient.auth.getSession();
+
+if(sessionError) throw sessionError;
+
+const accessToken = sessionData.session?.access_token;
+
+if(!accessToken) throw new Error("No active session. Please log in again.");
+
+ocrMessage.textContent = "Sending document for OCR...";
+
+const {data,error} = await supabaseClient.functions.invoke(
+"process-lesson-ocr",
+{
+body:{upload_id:uploadId},
+headers:{Authorization:`Bearer ${accessToken}`}
+}
+);
+
+if(error) {
+if(error.context instanceof Response) {
+const responseBody = await error.context.clone().text();
+throw new Error("HTTP " + error.context.status + " — " + responseBody);
+}
+throw error;
+}
+
+if(data?.error) throw new Error(data.error);
+
+ocrMessage.textContent = "OCR COMPLETED! REVIEW THE EXTRACTED TEXT.";
+ocrMessage.style.color = "#00d9ff";
+
+} catch(error) {
+console.error("OCR error:",error);
+ocrMessage.textContent = error.message || "OCR processing failed.";
+ocrMessage.style.color = "#ff7777";
+
+} finally {
+button.disabled = false;
+button.textContent = "EXTRACT TEXT";
+await loadUploads();
+}
+}
+
+
+/* APPROVE AND PUBLISH OCR TEXT */
+async function publishExtractedDocument(uploadId,button) {
+const textArea = document.getElementById("ocr-text-" + uploadId);
+
+if(!textArea || !textArea.value.trim()) {
+ocrMessage.textContent = "Extracted text is empty.";
+ocrMessage.style.color = "#ff7777";
+return;
+}
+
+const content = textArea.value.trim();
+button.disabled = true;
+button.textContent = "PUBLISHING...";
+
+try {
+const {data:doc,error:docError} = await supabaseClient
+.from("lesson_uploads")
+.select("id,title,subject_id,status")
+.eq("id",uploadId)
+.single();
+
+if(docError) throw docError;
+if(doc.status !== "ocr_completed") throw new Error("Document is not ready for publishing.");
+
+const {error:lessonError} = await supabaseClient
+.from("lessons")
+.insert({
+subject_id:doc.subject_id,
+category:"PDF Upload",
+title:doc.title,
+content,
+examples:"",
+exercises:"",
+published:true,
+published_at:new Date().toISOString(),
+created_by:currentAdmin.id
+});
+
+if(lessonError) throw lessonError;
+
+const {error:updateError} = await supabaseClient
+.from("lesson_uploads")
+.update({
+status:"published",
+extracted_text:content
+})
+.eq("id",uploadId);
+
+if(updateError) {
+throw new Error("Lesson was published, but document status update failed: " + updateError.message);
+}
+
+ocrMessage.textContent = "SUCCESS! LESSON PUBLISHED.";
+ocrMessage.style.color = "#00d9ff";
+
+await loadUploads();
+await loadPublishedLessons();
+
+} catch(error) {
+console.error("Publishing error:",error);
+ocrMessage.textContent = error.message || "Publishing failed.";
+ocrMessage.style.color = "#ff7777";
+button.disabled = false;
+button.textContent = "APPROVE & PUBLISH";
+}
+}
+
+
+/* DOCUMENT BUTTON ACTIONS */
+uploadsList.addEventListener("click",async event => {
+const button = event.target.closest("button[data-action]");
+if(!button) return;
+
+const uploadId = button.dataset.id;
+
+if(button.dataset.action === "extract") {
+await processDocument(uploadId,button);
+}
+
+if(button.dataset.action === "publish") {
+await publishExtractedDocument(uploadId,button);
+}
+});
+
+document.getElementById("refreshUploadsBtn")
+.addEventListener("click",loadUploads);
+
+
+/* CREATE WHATSAPP INVITE */
+inviteForm.addEventListener("submit",async event => {
+event.preventDefault();
+
+if(!currentAdmin) {
+inviteMessage.textContent = "Admin authentication is required.";
+inviteMessage.style.color = "#ff7777";
+return;
+}
+
+const full_name = document.getElementById("studentName").value.trim();
+
+if(!full_name) {
+inviteMessage.textContent = "Enter the student's full name.";
+return;
+}
+
+inviteBtn.disabled = true;
+inviteBtn.textContent = "CREATING INVITE...";
+inviteMessage.textContent = "";
+inviteResult.hidden = true;
+latestInviteLink = "";
+
+try {
+/*
+The create-student-invite Edge Function checks
+the current admin's authenticated session.
+*/
+const {data,error} = await supabaseClient.functions.invoke(
+"create-student-invite",
+{
+body:{full_name}
+}
+);
+
+if(error) {
+if(error.context instanceof Response) {
+const responseBody = await error.context.clone().text();
+throw new Error("HTTP " + error.context.status + " — " + responseBody);
+}
+throw error;
+}
+
+if(data?.error) throw new Error(data.error);
+
+if(!data?.invite_token) {
+throw new Error("The server did not return an invitation token.");
+}
+
+/* Build the JOIN page URL */
+const joinPage = new URL("join.html",window.location.href);
+joinPage.searchParams.set("token",data.invite_token);
+
+latestInviteLink = joinPage.href;
+
+document.getElementById("inviteLink").textContent = latestInviteLink;
+
+/* WhatsApp message */
+const message =
+"TAKAMURA LEARN - STUDENT INVITATION\n\n" +
+"Hello " + full_name + ",\n\n" +
+"You have been invited to join TAKAMURA LEARN.\n\n" +
+"Tap the link below and press JOIN:\n" +
+latestInviteLink + "\n\n" +
+"Important: This invitation expires after 24 hours and can only be used once.";
+
+document.getElementById("whatsappInviteBtn").href =
+"https://wa.me/?text=" + encodeURIComponent(message);
+
+inviteResult.hidden = false;
+
+inviteMessage.textContent = "SUCCESS! INVITATION LINK CREATED.";
+inviteMessage.style.color = "#00d9ff";
+
+inviteForm.reset();
+
+} catch(error) {
+console.error("Invite creation error:",error);
+inviteMessage.textContent = error.message || "Could not create invitation.";
+inviteMessage.style.color = "#ff7777";
+
+} finally {
+inviteBtn.disabled = false;
+inviteBtn.textContent = "CREATE WHATSAPP INVITE";
+}
+});
+
+
+/* COPY INVITATION LINK */
+document.getElementById("copyInviteBtn")
+.addEventListener("click",async () => {
+if(!latestInviteLink) return;
+
+try {
+await navigator.clipboard.writeText(latestInviteLink);
+document.getElementById("copyInviteBtn").textContent = "COPIED!";
+} catch(error) {
+inviteMessage.textContent = "Copy failed. Select and copy the link manually.";
+inviteMessage.style.color = "#ff7777";
+}
+});
+
+
+/* LOG OUT */
+document.getElementById("logoutBtn")
+.addEventListener("click",async () => {
+await supabaseClient.auth.signOut();
+window.location.href = "login.html";
+});
+
+
+/* START ADMIN DASHBOARD */
+async function startAdminDashboard() {
+const isAdmin = await checkAdmin();
+if(!isAdmin) return;
+
+await loadSubjects();
+await loadUploads();
+await loadPublishedLessons();
+}
+
+startAdminDashboard();
 
 </script>
-
 </body>
 </html>
