@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join | TAKAMURA LEARN</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #080f20;
+      color: white;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      background: #101b30;
+      border: 1px solid #263b55;
+      border-radius: 18px;
+      padding: 35px 25px;
+    }
+
+    h1 {
+      color: #00d9ff;
+      font-size: 27px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #aab8cc;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      background: #00d9ff;
+      color: #06101d;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #message {
+      margin-top: 20px;
+      color: #aab8cc;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .footer {
+      margin-top: 30px;
+      color: #718096;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+    <h1>TAKAMURA LEARN</h1>
+
+    <p class="subtitle">
+      Welcome to TAKAMURA LEARN.<br>
+      Tap JOIN to access your student dashboard.
+    </p>
+
+    <button id="joinBtn">JOIN</button>
+
+    <p id="message"></p>
+
+    <div class="footer">
+      LEARN • UNDERSTAND • SUCCEED
+    </div>
+  </main>
+
+  <script>
+    const SUPABASE_URL =
+      "https://rjmyotqizkhhgynsbauk.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_Y9CXBUg9cvTS-MyJMuhbA_kPBzxW3h";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const joinBtn = document.getElementById("joinBtn");
+    const message = document.getElementById("message");
+
+    const inviteToken = new URLSearchParams(
+      window.location.search
+    ).get("token");
+
+    joinBtn.addEventListener("click", async () => {
+      if (!inviteToken) {
+        message.textContent =
+          "Invitation link is missing or invalid.";
+        return;
+      }
+
+      joinBtn.disabled = true;
+      joinBtn.textContent = "PLEASE WAIT...";
+      message.textContent = "Verifying your invitation...";
+
+      try {
+        const response = await fetch(
+          SUPABASE_URL + "/functions/v1/redeem-student-invite",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": SUPABASE_KEY
+            },
+            body: JSON.stringify({
+              invite_token: inviteToken
+            })
+          }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.error || "Invitation could not be verified."
+          );
+        }
+
+        const { error } = await supabaseClient.auth.setSession({
+          access_token: result.access_token,
+          refresh_token: result.refresh_token
+        });
+
+        if (error) {
+          throw error;
+        }
+
+        window.history.replaceState(
+          {},
+          document.title,
+          window.location.pathname
+        );
+
+        message.textContent = "Welcome! Opening dashboard...";
+
+        window.location.replace("dashboard.html");
+
+      } catch (error) {
+        console.error(error);
+
+        message.textContent =
+          error.message || "Something went wrong. Please try again.";
+
+        joinBtn.disabled = false;
+        joinBtn.textContent = "TRY AGAIN";
+      }
+    });
+  </script>
+
+</body>
+</html>
